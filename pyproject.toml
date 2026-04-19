@@ -1,0 +1,27 @@
+[project]
+name = "myrl-exp"
+version = "0.1.0"
+description = "Atari experiments with rsl_rl submodule"
+readme = "README.md"
+requires-python = "==3.10.*"
+dependencies = [
+    "rsl-rl-lib",
+    "gymnasium[atari]==1.2.3",
+    "ale-py==0.11.2",
+    "numpy==2.2.6",
+    "tensordict==0.12.1",
+    "GitPython==3.1.46",
+    "tensorboard==2.20.0",
+    "torch==2.7.1",
+    "onnx>=1.17",
+    "onnxscript>=0.5.4",
+]
+
+[tool.uv.sources]
+rsl-rl-lib = { path = "rsl_rl", editable = true }
+
+[dependency-groups]
+dev = [
+    "ruff>=0.9,<1.0",
+    "pytest>=8,<9",
+]
