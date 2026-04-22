@@ -23,6 +23,10 @@ class TaskRegistry:
         seed: int,
         device: str,
         render_mode: str | None = None,
+        debug_obs: bool = False,
+        debug_obs_steps: int = 20,
+        debug_obs_log_path: str | None = None,
+        debug_obs_image_dir: str | None = None,
         run_name: str | None = None,
     ) -> tuple[AtariEnvCfg, dict]:
         env_cfg = AtariEnvCfg(
@@ -32,6 +36,10 @@ class TaskRegistry:
             seed=seed,
             device=device,
             render_mode=render_mode,
+            debug_obs=debug_obs,
+            debug_obs_steps=debug_obs_steps,
+            debug_obs_log_path=debug_obs_log_path,
+            debug_obs_image_dir=debug_obs_image_dir,
         )
         train_cfg = build_train_cfg(env_cfg, run_name=run_name)
         return env_cfg, train_cfg

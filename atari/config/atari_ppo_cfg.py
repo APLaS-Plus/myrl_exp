@@ -5,16 +5,8 @@ from copy import deepcopy
 from atari.config.atari_env_cfg import AtariEnvCfg
 
 
-def _resolve_activation_alias(name: str) -> str:
-    alias_map = {
-        "glu": "gelu",
-    }
-    normalized = name.lower()
-    return alias_map.get(normalized, normalized)
-
-
 _FIXED_PPO_BASELINE_CFG = {
-    "num_steps_per_env": 24,
+    "num_steps_per_env": 128,
     "save_interval": 1000,
     "logger": "tensorboard",
     "check_for_nan": True,
@@ -31,21 +23,21 @@ _FIXED_PPO_BASELINE_CFG = {
         "lam": 0.95,
         "value_loss_coef": 1.0,
         "entropy_coef": 0.01,
-        "learning_rate": 2.5e-4,
+        "learning_rate": 1e-5,
         "max_grad_norm": 0.5,
         "schedule": "adaptive",
-        "desired_kl": 0.01,
+        "desired_kl": 0.005,
         "use_clipped_value_loss": True,
         "normalize_advantage_per_mini_batch": True,
-        "share_cnn_encoders": True,
+        "share_cnn_encoders": False,
         "rnd_cfg": None,
         "symmetry_cfg": None,
     },
     "actor": {
         "class_name": "rsl_rl.models.CNNModel",
         "hidden_dims": [512],
-        "activation": _resolve_activation_alias("glu"),
-        "obs_normalization": True,
+        "activation": "elu",
+        "obs_normalization": False,
         "distribution_cfg": {
             "class_name": "rsl_rl.modules.distribution.CategoricalDistribution",
             "temperature": 1.0,
@@ -54,8 +46,8 @@ _FIXED_PPO_BASELINE_CFG = {
     "critic": {
         "class_name": "rsl_rl.models.CNNModel",
         "hidden_dims": [512],
-        "activation": "relu",
-        "obs_normalization": True,
+        "activation": "elu",
+        "obs_normalization": False,
     },
 }
 

@@ -32,6 +32,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--device", type=str, default="cuda:0")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--episodes", type=int, default=5)
+    parser.add_argument("--debug-obs", action="store_true")
+    parser.add_argument("--debug-obs-steps", type=int, default=20)
     return parser.parse_args()
 
 
@@ -46,6 +48,18 @@ def main() -> None:
         seed=args.seed,
         device=device,
         render_mode="human",
+        debug_obs=args.debug_obs,
+        debug_obs_steps=args.debug_obs_steps,
+        debug_obs_log_path=(
+            str(Path(args.checkpoint).resolve().parent / "obs_debug.jsonl")
+            if args.debug_obs
+            else None
+        ),
+        debug_obs_image_dir=(
+            str(Path(args.checkpoint).resolve().parent / "obs_debug_images")
+            if args.debug_obs
+            else None
+        ),
     )
     env = task_registry.make_env(env_cfg)
 

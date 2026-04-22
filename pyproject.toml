@@ -15,6 +15,7 @@ dependencies = [
     "torch==2.7.1",
     "onnx>=1.17",
     "onnxscript>=0.5.4",
+    "setuptools<=70.0.0",
 ]
 
 [tool.uv.sources]

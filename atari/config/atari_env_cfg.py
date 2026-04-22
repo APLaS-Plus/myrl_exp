@@ -25,6 +25,10 @@ class AtariEnvCfg:
 
     clip_reward: bool = True
     normalize_obs: bool = True
+    debug_obs: bool = False
+    debug_obs_steps: int = 20
+    debug_obs_log_path: str | None = None
+    debug_obs_image_dir: str | None = None
 
     repeat_action_probability: float = 0.25
     full_action_space: bool = False

@@ -28,13 +28,15 @@ from atari.utils.task_registry import task_registry  # noqa: E402
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser("Train Atari policy with rsl_rl")
     parser.add_argument("--task", type=str, default="pong", choices=task_registry.tasks)
-    parser.add_argument("--num-envs", type=int, default=16)
+    parser.add_argument("--num-envs", type=int, default=64)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--device", type=str, default="cuda:0")
-    parser.add_argument("--iterations", type=int, default=2000)
+    parser.add_argument("--iterations", type=int, default=10000)
     parser.add_argument("--log-root", type=str, default="runs/atari")
     parser.add_argument("--run-name", type=str, default=None)
     parser.add_argument("--checkpoint", type=str, default=None)
+    parser.add_argument("--debug-obs", action="store_true")
+    parser.add_argument("--debug-obs-steps", type=int, default=20)
     return parser.parse_args()
 
 
@@ -53,6 +55,10 @@ def main() -> None:
         seed=args.seed,
         device=device,
         run_name=run_name,
+        debug_obs=args.debug_obs,
+        debug_obs_steps=args.debug_obs_steps,
+        debug_obs_log_path=str(log_dir / "obs_debug.jsonl") if args.debug_obs else None,
+        debug_obs_image_dir=str(log_dir / "obs_debug_images") if args.debug_obs else None,
     )
     env = task_registry.make_env(env_cfg)
 
